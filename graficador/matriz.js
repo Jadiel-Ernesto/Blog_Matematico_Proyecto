@@ -19,6 +19,21 @@
 // -------------------------------------------------------------
 //  Herramientas ya hechas — úsalas dentro de tus funciones
 // -------------------------------------------------------------
+/**
+ * true si v es 0 "en la práctica". La computadora guarda los decimales
+ * con un error diminuto (0.1 + 0.2 da 0.30000000000000004), así que
+ * después de dividir, un 0 puede quedar como 0.0000000000000001.
+ */
+function esCero(v) {
+  return Math.abs(v) < 1e-10;
+}
+
+/** Quita ese error diminuto: 2.9999999999999996 → 3,  1e-17 → 0 */
+function limpiar(v) {
+  return Math.round(v * 1e10) / 1e10;
+}
+
+
 
 /** Regresa [m, n]: número de renglones y de columnas. */
 function orden(A) {
@@ -64,16 +79,23 @@ function pendiente(nombre, workshop) {
  *        (renglón i, columna j), igual que en la Semana 11.
  */
 function sumar(A, B) {
+  // TODO Workshop 1
+  //pendiente('sumar', 'Workshop 1');
+  if (!mismoOrden(A,B)) {
+    throw new Error('Para sumar, A y B deben tener el mismo orden.');
+  }
+  // obtener las filas y las columnas
   const [filas, columnas] = orden(A);
-  const resultante = crearMatriz(filas, columnas);
-
+  const Resultante = crearMatriz(filas, columnas);
+  // algoritmo de la suma de matrices
   for (let f = 0; f < filas; f++) {
     for (let c = 0; c < columnas; c++) {
-      resultante[f][c] = A[f][c] + B[f][c];
+      // guardar la suma en la matriz R
+      Resultante[f][c] = A[f][c] + B[f][c];
     }
   }
-
-  return resultante;
+  // Regresamos el resultado
+  return Resultante;
 }
 
 /**
@@ -81,16 +103,23 @@ function sumar(A, B) {
  * Misma condición que la suma: mismo orden.
  */
 function restar(A, B) {
+  // TODO Workshop 1
+  //pendiente('restar', 'Workshop 1');
+  if (!mismoOrden(A,B)) {
+    throw new Error('Para restar, A y B deben tener el mismo orden.');
+  }
+  // obtener las filas y las columnas
   const [filas, columnas] = orden(A);
-  const resultante = crearMatriz(filas, columnas);
-
+  const Resultante = crearMatriz(filas, columnas);
+  // algoritmo de la resta de matrices
   for (let f = 0; f < filas; f++) {
     for (let c = 0; c < columnas; c++) {
-      resultante[f][c] = A[f][c] - B[f][c];
+      // guardar la resta en la matriz R
+      Resultante[f][c] = A[f][c] - B[f][c];
     }
   }
-
-  return resultante;
+  // Regresamos el resultado
+  return Resultante;
 }
 
 /**
@@ -98,17 +127,17 @@ function restar(A, B) {
  * En una imagen: k > 1 aclara, 0 < k < 1 oscurece.
  */
 function escalar(k, A) {
+  // TODO Workshop 1
+  //pendiente('escalar', 'Workshop 1');
   const [filas, columnas] = orden(A);
-  const resultante = crearMatriz(filas, columnas);
-
-  // Algoritmo para multiplicar elemento a elemento
+  const Resultante = crearMatriz(filas, columnas);
+  // Algoritmo para muliplicar elemento a elemento
   for (let f = 0; f < filas; f++) {
     for (let c = 0; c < columnas; c++) {
-      resultante[f][c] = k * A[f][c];
+      Resultante[f][c] = k * A[f][c];
     }
   }
-
-  return resultante;
+  return Resultante;
 }
 
 /**
@@ -118,16 +147,17 @@ function escalar(k, A) {
  * Ojo: el resultado NO tiene el mismo tamaño que A (salvo si es cuadrada).
  */
 function transpuesta(A) {
+  // TODO Workshop 1
+  //pendiente('transpuesta', 'Workshop 1');
   const [filas, columnas] = orden(A);
-  const resultante = crearMatriz(columnas, filas);
-
+  const Resultante = crearMatriz(columnas, filas);
+  // Algoritmo para la transpuesta
   for (let f = 0; f < filas; f++) {
     for (let c = 0; c < columnas; c++) {
-      resultante[c][f] = A[f][c];
+      Resultante[c][f] = A[f][c];
     }
   }
-
-  return resultante;
+  return Resultante;
 }
 
 /**
@@ -143,7 +173,26 @@ function transpuesta(A) {
  */
 function multiplicar(A, B) {
   // TODO Workshop 1
-  pendiente('multiplicar', 'Workshop 1');
+  //pendiente('multiplicar', 'Workshop 1');
+  // obtener las filas y las columnas de cada matriz
+  const [filasA, columnasA] = orden(A);
+  const [filasB, columnasB] = orden(B);
+  if (columnasA != filasB) {
+    throw new Error('Para multiplicar, las columnas de A deben ser iguales a los renglones de B.');
+  }
+  // el resultado es de filasA × columnasB, lleno de ceros
+  const Resultante = crearMatriz(filasA, columnasB);
+  // algoritmo de la multiplicación: renglón por columna
+  for (let f = 0; f < filasA; f++) {
+    for (let c = 0; c < columnasB; c++) {
+      // recorrer el renglón f de A y la columna c de B, y acumular
+      for (let k = 0; k < columnasA; k++) {
+        Resultante[f][c] = Resultante[f][c] + A[f][k] * B[k][c];
+      }
+    }
+  }
+  // Regresamos el resultado
+  return Resultante;
 }
 
 
@@ -155,13 +204,14 @@ function multiplicar(A, B) {
 /** Determinante de una matriz 2 × 2:  ad − bc */
 function det2(T) {
   // TODO Workshop 2
- // pendiente('det2', 'Workshop 2');
- const a = [0][0];
- const b = [0][1];
- const c = [1][0];
- const d = [1][1];
- const determinante =  a*d - b * c;
- return determinante;
+  //pendiente('det2', 'Workshop 2');
+  const a = T[0][0];
+  const b = T[0][1];
+  const c = T[1][0];
+  const d = T[1][1];
+
+  const determinante = a * d - b * c;
+  return determinante;
 }
 
 /**
@@ -170,7 +220,16 @@ function det2(T) {
  */
 function transformar(x, y, T) {
   // TODO Workshop 2
-  pendiente('transformar', 'Workshop 2');
+  //pendiente('transformar', 'Workshop 2');
+  const a = T[0][0];
+  const b = T[0][1];
+  const c = T[1][0];
+  const d = T[1][1];
+
+  // renglón por columna: T · (x, y)
+  const nuevaX = a * x + b * y;
+  const nuevaY = c * x + d * y;
+  return [nuevaX, nuevaY];
 }
 
 /**
@@ -190,12 +249,42 @@ function determinante(A) {
   // TODO Workshop 2
   //pendiente('determinante', 'Workshop 2');
   const [filas, columnas] = orden(A);
-  if (filas == 2 && columnas == 2){
+  if (filas != columnas) {
+    throw new Error('El determinante solo existe para matrices cuadradas.');
+  }
+  // caso 1 × 1: el determinante es el único elemento
+  if (filas == 1) {
+    return A[0][0];
+  }
+  // caso base: 2 × 2
+  if (filas == 2 && columnas == 2) {
     const determinante = det2(A);
     return determinante;
-  }else{
-    pendiente('determinante', 'Workshop 2');
   }
+  // cofactores sobre el renglón 0
+  let suma = 0;
+  for (let c = 0; c < columnas; c++) {
+    // armar el menor: A sin el renglón 0 y sin la columna c
+    const menor = crearMatriz(filas - 1, columnas - 1);
+    for (let f = 1; f < filas; f++) {
+      let columnaMenor = 0;
+      for (let j = 0; j < columnas; j++) {
+        if (j != c) {
+          menor[f - 1][columnaMenor] = A[f][j];
+          columnaMenor++;
+        }
+      }
+    }
+    // signo del tablero: + − + − ...
+    let signo = 1;
+    if (c % 2 == 1) {
+      signo = -1;
+    }
+    // sumar elemento · signo · determinante del menor
+    suma = suma + signo * A[0][c] * determinante(menor);
+  }
+  // Regresamos el resultado
+  return suma;
 }
 
 
@@ -211,7 +300,47 @@ function determinante(A) {
  */
 function gaussJordan(aumentada) {
   // TODO Workshop 3
-  pendiente('gaussJordan', 'Workshop 3');
+  //pendiente('gaussJordan', 'Workshop 3');
+  // trabajamos sobre una copia para no modificar la original
+  const M = copiar(aumentada);
+  const [filas, columnas] = orden(M);
+
+  for (let p = 0; p < filas; p++) {
+    // 1) si el pivote es 0, buscar abajo un renglón para intercambiar
+    if (esCero(M[p][p])) {
+      let r = p + 1;
+      while (r < filas && esCero(M[r][p])) {
+        r++;
+      }
+      if (r == filas) {
+        throw new Error('El sistema no tiene solución única: no hay pivote en la columna ' + (p + 1) + '.');
+      }
+      const temporal = M[p];
+      M[p] = M[r];
+      M[r] = temporal;
+    }
+    // 2) pivote → 1: dividir todo el renglón entre el pivote
+    const pivote = M[p][p];
+    for (let c = 0; c < columnas; c++) {
+      M[p][c] = M[p][c] / pivote;
+    }
+    // 3) ceros arriba y abajo del pivote: Rf → Rf − factor · Rp
+    for (let f = 0; f < filas; f++) {
+      if (f != p) {
+        const factor = M[f][p];
+        for (let c = 0; c < columnas; c++) {
+          M[f][c] = M[f][c] - factor * M[p][c];
+        }
+      }
+    }
+  }
+  // la solución es la última columna
+  const solucion = [];
+  for (let f = 0; f < filas; f++) {
+    solucion.push(limpiar(M[f][columnas - 1]));
+  }
+  // Regresamos el resultado
+  return solucion;
 }
 
 
@@ -225,7 +354,24 @@ function gaussJordan(aumentada) {
  */
 function inversa2x2(T) {
   // TODO Workshop 4
- // pendiente('inversa2x2', 'Workshop 4');
+  //pendiente('inversa2x2', 'Workshop 4');
+  const a = T[0][0];
+  const b = T[0][1];
+  const c = T[1][0];
+  const d = T[1][1];
+
+  const determinante = det2(T);
+  // si el determinante es 0, no hay inversa
+  if (determinante == 0) {
+    return null;
+  }
+  // intercambiar a y d, cambiar el signo de b y c, dividir entre el determinante
+  const Resultante = [
+    [ d / determinante, -b / determinante],
+    [-c / determinante,  a / determinante]
+  ];
+  // Regresamos el resultado
+  return Resultante;
 }
 
 /**
@@ -239,5 +385,61 @@ function inversa2x2(T) {
  */
 function inversa(A) {
   // TODO Workshop 4
- // pendiente('inversa', 'Workshop 4');
+  //pendiente('inversa', 'Workshop 4');
+  const [filas, columnas] = orden(A);
+  if (filas != columnas) {
+    throw new Error('La inversa solo existe para matrices cuadradas.');
+  }
+  const n = filas;
+
+  // 1) armar la aumentada [A | I]: n renglones y 2n columnas
+  const M = crearMatriz(n, 2 * n);
+  for (let f = 0; f < n; f++) {
+    for (let c = 0; c < n; c++) {
+      M[f][c] = A[f][c];
+    }
+    M[f][n + f] = 1;
+  }
+
+  // 2) Gauss-Jordan: la mitad izquierda se vuelve la identidad
+  for (let p = 0; p < n; p++) {
+    // si el pivote es 0, buscar abajo un renglón para intercambiar
+    if (esCero(M[p][p])) {
+      let r = p + 1;
+      while (r < n && esCero(M[r][p])) {
+        r++;
+      }
+      // no hay pivote: el determinante es 0 y no hay inversa
+      if (r == n) {
+        return null;
+      }
+      const temporal = M[p];
+      M[p] = M[r];
+      M[r] = temporal;
+    }
+    // pivote → 1
+    const pivote = M[p][p];
+    for (let c = 0; c < 2 * n; c++) {
+      M[p][c] = M[p][c] / pivote;
+    }
+    // ceros arriba y abajo del pivote
+    for (let f = 0; f < n; f++) {
+      if (f != p) {
+        const factor = M[f][p];
+        for (let c = 0; c < 2 * n; c++) {
+          M[f][c] = M[f][c] - factor * M[p][c];
+        }
+      }
+    }
+  }
+
+  // 3) la mitad derecha es la inversa
+  const Resultante = crearMatriz(n, n);
+  for (let f = 0; f < n; f++) {
+    for (let c = 0; c < n; c++) {
+      Resultante[f][c] = limpiar(M[f][n + c]);
+    }
+  }
+  // Regresamos el resultado
+  return Resultante;
 }
