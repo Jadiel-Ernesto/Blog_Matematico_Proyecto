@@ -5,68 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Graficador de Matrices - Blog Matemático</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #6388b4;
+            margin: 0;
+            padding: 32px 16px;
             color: #222;
+            line-height: 1.5;
+        }
+
+        .contenedor-blog {
+            max-width: 780px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+            padding: 28px 32px;
         }
 
         header {
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 14px;
+            margin-bottom: 22px;
         }
 
         header h1 {
-            color: #1a5276;
-            margin: 10px 0 5px 0;
+            color: #111827;
+            font-size: 1.85rem;
+            margin: 10px 0 6px 0;
+        }
+
+        header small {
+            color: #555;
+            font-size: 0.92rem;
         }
 
         .volver {
+            display: inline-block;
             color: #2980b9;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .volver:hover {
+            color: #1a5276;
+            text-decoration: underline;
         }
 
         .subtitulo {
-            font-size: 18px;
-            color: #2980b9;
-            margin-top: 25px;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
+            font-size: 1.25rem;
+            color: #1a5276;
+            margin: 28px 0 14px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .panel {
-            background-color: #fafafa;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 12px 15px;
-            margin-bottom: 12px;
+            background-color: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
         }
 
         .fila {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
-            margin: 6px 0;
+            gap: 10px;
+            margin: 10px 0;
         }
 
         .etiqueta {
-            font-weight: bold;
-            min-width: 110px;
+            font-weight: 600;
+            color: #1f2937;
+            min-width: 115px;
+            font-size: 0.95rem;
         }
 
         button {
             background-color: #1a5276;
-            color: white;
+            color: #ffffff;
             border: none;
-            border-radius: 4px;
-            padding: 6px 12px;
-            font-size: 14px;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
+            transition: background-color 0.15s ease;
         }
 
         button:hover {
@@ -74,20 +105,48 @@
         }
 
         button.secundario {
-            background-color: #7f8c8d;
+            background-color: #64748b;
+        }
+
+        button.secundario:hover {
+            background-color: #475569;
         }
 
         select, input[type="number"] {
-            padding: 4px;
-            font-size: 14px;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+
+        input[type="file"] {
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.92rem;
+            color: #374151;
+            cursor: pointer;
         }
 
         textarea {
             width: 100%;
             box-sizing: border-box;
-            height: 110px;
-            font-family: Consolas, monospace;
-            font-size: 13px;
+            height: 115px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.88rem;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #111827;
+            resize: vertical;
         }
 
         /* ----- Pestañas ----- */
@@ -95,46 +154,48 @@
         #pestanas {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
+            gap: 6px;
             border-bottom: 2px solid #1a5276;
+            padding-left: 4px;
         }
 
         .pestana {
             display: flex;
             align-items: center;
             gap: 8px;
-            background-color: #e5e5e5;
-            color: #555;
-            border: 1px solid #ccc;
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
             border-bottom: none;
-            border-radius: 6px 6px 0 0;
-            padding: 6px 10px;
-            font-size: 14px;
+            border-radius: 8px 8px 0 0;
+            padding: 7px 12px;
+            font-size: 0.9rem;
             cursor: pointer;
             user-select: none;
         }
 
         .pestana:hover {
-            background-color: #d6dbdf;
+            background-color: #e2e8f0;
+            color: #1e293b;
         }
 
         .pestana.activa {
             background-color: #1a5276;
             border-color: #1a5276;
-            color: white;
-            font-weight: bold;
+            color: #ffffff;
+            font-weight: 600;
         }
 
         .pestana small {
             font-weight: normal;
-            opacity: 0.75;
+            opacity: 0.8;
         }
 
         .cerrar {
             font-size: 16px;
             line-height: 1;
-            padding: 0 4px;
-            border-radius: 3px;
+            padding: 1px 5px;
+            border-radius: 4px;
         }
 
         .cerrar:hover {
@@ -146,40 +207,47 @@
         .marco-lienzo {
             overflow: auto;
             max-height: 560px;
-            background-color: #e5e5e5;
-            border: 1px solid #ccc;
+            background-color: #eef2f6;
+            border: 1px solid #cbd5e1;
             border-top: none;
-            border-radius: 0 0 4px 4px;
-            padding: 8px;
+            border-radius: 0 0 8px 8px;
+            padding: 14px;
         }
 
         #lienzo {
             display: block;
             margin: 0 auto;
+            background-color: #ffffff;
         }
 
         #info {
-            font-size: 13px;
-            color: #555;
-            margin-top: 6px;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 8px;
         }
 
         #mensaje {
             padding: 8px 12px;
-            border-radius: 4px;
-            font-size: 14px;
-            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin: 10px 0 16px 0;
             min-height: 18px;
         }
 
+        #mensaje:empty {
+            display: none;
+        }
+
         #mensaje.ok {
-            background-color: #d4efdf;
-            color: #196f3d;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
         }
 
         #mensaje.error {
-            background-color: #fadbd8;
-            color: #922b21;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
         }
 
         /* ----- Operaciones ----- */
@@ -187,16 +255,21 @@
         .columnas {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 14px;
         }
 
         .columnas .panel {
-            flex: 1 1 300px;
+            flex: 1 1 320px;
+            margin-bottom: 0;
+        }
+
+        #ops-AB {
+            margin-top: 14px;
         }
 
         .titulo-panel {
-            margin: 0 0 8px 0;
-            font-size: 16px;
+            margin: 0 0 10px 0;
+            font-size: 1.05rem;
             color: #1a5276;
         }
 
@@ -209,9 +282,9 @@
         .operaciones li {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 0;
-            border-bottom: 1px dashed #e0e0e0;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
         }
 
         .operaciones li:last-child {
@@ -220,9 +293,9 @@
 
         .operaciones a {
             color: #1a5276;
-            font-weight: bold;
+            font-weight: 600;
             text-decoration: none;
-            min-width: 105px;
+            min-width: 108px;
         }
 
         .operaciones a:hover {
@@ -233,190 +306,215 @@
         .dos-columnas {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            column-gap: 24px;
+            column-gap: 28px;
         }
 
         .dos-columnas li:last-child {
-            border-bottom: 1px dashed #e0e0e0;
+            border-bottom: 1px dashed #e2e8f0;
         }
 
         .formula {
-            font-family: "Times New Roman", serif;
-            font-size: 17px;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 1.05rem;
+            color: #111827;
         }
 
         .valor-k {
             margin-left: auto;
-            font-size: 14px;
+            font-size: 0.88rem;
         }
 
         .valor-k input {
-            width: 60px;
+            width: 66px;
         }
 
         .det-valor {
-            font-family: "Times New Roman", serif;
-            font-size: 17px;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 1.05rem;
             font-weight: bold;
-            color: #196f3d;
+            color: #15803d;
         }
 
         .ws {
             margin-left: auto;
-            font-size: 11px;
-            color: #7f8c8d;
-            background-color: #ececec;
-            border-radius: 3px;
-            padding: 1px 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #475569;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            padding: 2px 8px;
         }
 
         details {
-            margin: 8px 0;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 12px 0;
         }
 
         summary {
             cursor: pointer;
-            font-weight: bold;
-            margin-bottom: 6px;
+            font-weight: 600;
+            color: #1a5276;
+            margin-bottom: 4px;
+        }
+
+        details[open] summary {
+            margin-bottom: 10px;
         }
 
         .nota {
-            font-size: 13px;
-            color: #555;
-            margin: 6px 0 0 0;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 10px 0 0 0;
+        }
+
+        @media (max-width: 600px) {
+            .contenedor-blog {
+                padding: 20px 16px;
+                border-radius: 12px;
+            }
+            .etiqueta {
+                min-width: 100%;
+                margin-bottom: 2px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="volver">← Volver al índice</a>
-        <h1>Graficador de Matrices</h1>
-        <small>Cada número de la matriz es un pixel: 0 = negro, 255 = blanco.</small>
-    </header>
+    <div class="contenedor-blog">
+        <header>
+            <a href="index.html" class="volver">← Volver al índice</a>
+            <h1>Graficador de Matrices</h1>
+            <small>Cada número de la matriz es un pixel: 0 = negro, 255 = blanco.</small>
+        </header>
 
-    <!-- ===================== IMAGEN ===================== -->
+        <!-- ===================== IMAGEN ===================== -->
 
-    <div id="pestanas"></div>
-    <div class="marco-lienzo">
-        <canvas id="lienzo"></canvas>
-    </div>
-    <div id="info"></div>
-    <p id="mensaje"></p>
-
-    <!-- ===================== CARGAR Y VER ===================== -->
-
-    <div class="panel">
-        <div class="fila">
-            <span class="etiqueta">Cargar</span>
-            <select id="selector-galeria"></select>
-            <button id="btn-galeria">Cargar de la galería</button>
+        <div id="pestanas"></div>
+        <div class="marco-lienzo">
+            <canvas id="lienzo"></canvas>
         </div>
-        <div class="fila">
-            <span class="etiqueta"></span>
-            <input type="file" id="archivo" accept=".txt,text/plain">
-        </div>
-        <details id="caja-editor">
-            <summary>Editor de texto</summary>
-            <textarea id="editor" placeholder="Escribe o pega una matriz: un renglón por línea, números separados por espacios.&#10;0 255 0&#10;255 0 255"></textarea>
+        <div id="info"></div>
+        <p id="mensaje"></p>
+
+        <!-- ===================== CARGAR Y VER ===================== -->
+
+        <div class="panel">
             <div class="fila">
-                <button id="btn-editor">Cargar matriz del editor</button>
+                <span class="etiqueta">Cargar</span>
+                <select id="selector-galeria"></select>
+                <button id="btn-galeria">Cargar de la galería</button>
             </div>
-        </details>
-        <div class="fila">
-            <span class="etiqueta">Tamaño de pixel</span>
-            <label><input type="checkbox" id="pixel-auto" checked> Automático</label>
-            <input type="range" id="pixel-tam" min="1" max="64" value="1">
-            <span id="pixel-valor"></span>
+            <div class="fila">
+                <span class="etiqueta"></span>
+                <input type="file" id="archivo" accept=".txt,text/plain">
+            </div>
+            <details id="caja-editor">
+                <summary>Editor de texto</summary>
+                <textarea id="editor" placeholder="Escribe o pega una matriz: un renglón por línea, números separados por espacios.&#10;0 255 0&#10;255 0 255"></textarea>
+                <div class="fila">
+                    <button id="btn-editor">Cargar matriz del editor</button>
+                </div>
+            </details>
+            <div class="fila">
+                <span class="etiqueta">Tamaño de pixel</span>
+                <label><input type="checkbox" id="pixel-auto" checked> Automático</label>
+                <input type="range" id="pixel-tam" min="1" max="64" value="1">
+                <span id="pixel-valor"></span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Mostrar</span>
+                <label><input type="checkbox" id="ver-cuadricula" checked> Cuadrícula</label>
+                <label><input type="checkbox" id="ver-valores"> Valores</label>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Pestaña activa</span>
+                <button id="btn-descargar-png" class="secundario">Descargar imagen .png</button>
+                <button id="btn-descargar" class="secundario">Descargar .txt</button>
+                <button id="btn-a-editor" class="secundario">Copiar al editor</button>
+            </div>
+            <div class="fila">
+                <span class="etiqueta"></span>
+                <button id="btn-a-blanco" class="secundario">Poner A en blanco</button>
+            </div>
+            <p class="nota">La primera matriz se carga en A y la segunda en B; solo caben dos (cierra B o pon A en blanco para cargar otra).
+               La cuadrícula aparece desde bloques de 4 px y los valores desde 20 px. El .png se descarga sin cuadrícula ni valores.</p>
         </div>
-        <div class="fila">
-            <span class="etiqueta">Mostrar</span>
-            <label><input type="checkbox" id="ver-cuadricula" checked> Cuadrícula</label>
-            <label><input type="checkbox" id="ver-valores"> Valores</label>
+
+        <!-- ===================== OPERACIONES ===================== -->
+
+        <h2 class="subtitulo">Operaciones</h2>
+
+        <div class="columnas">
+
+            <!-- Siempre visible: A siempre existe -->
+            <div class="panel" id="ops-A">
+                <h3 class="titulo-panel">Matriz A</h3>
+                <ul class="operaciones">
+                    <li>
+                        <a href="#" data-op="escalar" data-matriz="A">Escalar</a>
+                        <span class="formula">k · A</span>
+                        <label class="valor-k">k = <input type="number" id="k-A" value="1.5" step="0.1"></label>
+                    </li>
+                    <li><a href="#" data-op="transpuesta" data-matriz="A">Transpuesta</a> <span class="formula">A<sup>T</sup></span></li>
+                    <li><a href="#" data-op="negativo" data-matriz="A">Negativo</a> <span class="formula">255 − A</span></li>
+                    <li><a href="#" data-op="determinante" data-matriz="A">Determinante</a> <span class="formula">|A|</span> <span class="det-valor" id="det-A"></span> <span class="ws">W2</span></li>
+                    <li><a href="#" data-op="inversa" data-matriz="A">Inversa</a> <span class="formula">A<sup>−1</sup></span> <span class="ws">W4</span></li>
+                </ul>
+            </div>
+
+            <!-- Aparece al cargar B -->
+            <div class="panel" id="ops-B" hidden>
+                <h3 class="titulo-panel">Matriz B</h3>
+                <ul class="operaciones">
+                    <li>
+                        <a href="#" data-op="escalar" data-matriz="B">Escalar</a>
+                        <span class="formula">k · B</span>
+                        <label class="valor-k">k = <input type="number" id="k-B" value="1.5" step="0.1"></label>
+                    </li>
+                    <li><a href="#" data-op="transpuesta" data-matriz="B">Transpuesta</a> <span class="formula">B<sup>T</sup></span></li>
+                    <li><a href="#" data-op="negativo" data-matriz="B">Negativo</a> <span class="formula">255 − B</span></li>
+                    <li><a href="#" data-op="determinante" data-matriz="B">Determinante</a> <span class="formula">|B|</span> <span class="det-valor" id="det-B"></span> <span class="ws">W2</span></li>
+                    <li><a href="#" data-op="inversa" data-matriz="B">Inversa</a> <span class="formula">B<sup>−1</sup></span> <span class="ws">W4</span></li>
+                </ul>
+            </div>
+
         </div>
-        <div class="fila">
-            <span class="etiqueta">Pestaña activa</span>
-            <button id="btn-descargar-png" class="secundario">Descargar imagen .png</button>
-            <button id="btn-descargar" class="secundario">Descargar .txt</button>
-            <button id="btn-a-editor" class="secundario">Copiar al editor</button>
-        </div>
-        <div class="fila">
-            <span class="etiqueta"></span>
-            <button id="btn-a-blanco" class="secundario">Poner A en blanco</button>
-        </div>
-        <p class="nota">La primera matriz se carga en A y la segunda en B; solo caben dos (cierra B o pon A en blanco para cargar otra).
-           La cuadrícula aparece desde bloques de 4 px y los valores desde 20 px. El .png se descarga sin cuadrícula ni valores.</p>
-    </div>
 
-    <!-- ===================== OPERACIONES ===================== -->
-
-    <h2 class="subtitulo">Operaciones</h2>
-
-    <div class="columnas">
-
-        <!-- Siempre visible: A siempre existe -->
-        <div class="panel" id="ops-A">
-            <h3 class="titulo-panel">Matriz A</h3>
-            <ul class="operaciones">
-                <li>
-                    <a href="#" data-op="escalar" data-matriz="A">Escalar</a>
-                    <span class="formula">k · A</span>
-                    <label class="valor-k">k = <input type="number" id="k-A" value="1.5" step="0.1"></label>
-                </li>
-                <li><a href="#" data-op="transpuesta" data-matriz="A">Transpuesta</a> <span class="formula">A<sup>T</sup></span></li>
-                <li><a href="#" data-op="negativo" data-matriz="A">Negativo</a> <span class="formula">255 − A</span></li>
-                <li><a href="#" data-op="determinante" data-matriz="A">Determinante</a> <span class="formula">|A|</span> <span class="det-valor" id="det-A"></span> <span class="ws">W2</span></li>
-                <li><a href="#" data-op="inversa" data-matriz="A">Inversa</a> <span class="formula">A<sup>−1</sup></span> <span class="ws">W4</span></li>
+        <!-- Aparece al cargar B: operaciones con A y B -->
+        <div class="panel" id="ops-AB" hidden>
+            <h3 class="titulo-panel">Matriz resultante</h3>
+            <ul class="operaciones dos-columnas">
+                <li><a href="#" data-op="sumar" data-matriz="AB">Suma</a> <span class="formula">A + B</span></li>
+                <li><a href="#" data-op="restarAB" data-matriz="AB">Resta</a> <span class="formula">A − B</span></li>
+                <li><a href="#" data-op="restarBA" data-matriz="AB">Resta</a> <span class="formula">B − A</span></li>
+                <li><a href="#" data-op="promedio" data-matriz="AB">Promedio</a> <span class="formula">½ (A + B)</span></li>
+                <li><a href="#" data-op="multiplicarAB" data-matriz="AB">Producto</a> <span class="formula">A · B</span></li>
+                <li><a href="#" data-op="multiplicarBA" data-matriz="AB">Producto</a> <span class="formula">B · A</span></li>
             </ul>
         </div>
 
-        <!-- Aparece al cargar B -->
-        <div class="panel" id="ops-B" hidden>
-            <h3 class="titulo-panel">Matriz B</h3>
-            <ul class="operaciones">
-                <li>
-                    <a href="#" data-op="escalar" data-matriz="B">Escalar</a>
-                    <span class="formula">k · B</span>
-                    <label class="valor-k">k = <input type="number" id="k-B" value="1.5" step="0.1"></label>
-                </li>
-                <li><a href="#" data-op="transpuesta" data-matriz="B">Transpuesta</a> <span class="formula">B<sup>T</sup></span></li>
-                <li><a href="#" data-op="negativo" data-matriz="B">Negativo</a> <span class="formula">255 − B</span></li>
-                <li><a href="#" data-op="determinante" data-matriz="B">Determinante</a> <span class="formula">|B|</span> <span class="det-valor" id="det-B"></span> <span class="ws">W2</span></li>
-                <li><a href="#" data-op="inversa" data-matriz="B">Inversa</a> <span class="formula">B<sup>−1</sup></span> <span class="ws">W4</span></li>
-            </ul>
-        </div>
+        <p class="nota">Cada operación muestra su resultado en la pestaña Resultado; el determinante es un número
+           y aparece junto a su enlace. A y B nunca cambian. W2 y W4: se programan en esos workshops.</p>
 
+        <!-- Matemáticas, dibujo, galería y lógica de la página (en ese orden) -->
+        <script src="graficador/matriz.js"></script>
+        <script src="graficador/lienzo.js"></script>
+
+        <script src="graficador/imagenes/galeria.js"></script>
+        <script src="graficador/imagenes/casita.js"></script>
+        <script src="graficador/imagenes/flecha.js"></script>
+        <script src="graficador/imagenes/carita.js"></script>
+        <script src="graficador/imagenes/corazon.js"></script>
+        <script src="graficador/imagenes/tablero.js"></script>
+        <script src="graficador/imagenes/degradado.js"></script>
+        <script src="graficador/imagenes/ondas.js"></script>
+
+        <script src="graficador/app.js"></script>
     </div>
 
-    <!-- Aparece al cargar B: operaciones con A y B -->
-    <div class="panel" id="ops-AB" hidden>
-        <h3 class="titulo-panel">Matriz resultante</h3>
-        <ul class="operaciones dos-columnas">
-            <li><a href="#" data-op="sumar" data-matriz="AB">Suma</a> <span class="formula">A + B</span></li>
-            <li><a href="#" data-op="restarAB" data-matriz="AB">Resta</a> <span class="formula">A − B</span></li>
-            <li><a href="#" data-op="restarBA" data-matriz="AB">Resta</a> <span class="formula">B − A</span></li>
-            <li><a href="#" data-op="promedio" data-matriz="AB">Promedio</a> <span class="formula">½ (A + B)</span></li>
-            <li><a href="#" data-op="multiplicarAB" data-matriz="AB">Producto</a> <span class="formula">A · B</span></li>
-            <li><a href="#" data-op="multiplicarBA" data-matriz="AB">Producto</a> <span class="formula">B · A</span></li>
-        </ul>
-    </div>
-
-    <p class="nota">Cada operación muestra su resultado en la pestaña Resultado; el determinante es un número
-       y aparece junto a su enlace. A y B nunca cambian. W2 y W4: se programan en esos workshops.</p>
-
-    <!-- Matemáticas, dibujo, galería y lógica de la página (en ese orden) -->
-    <script src="graficador/matriz.js"></script>
-    <script src="graficador/lienzo.js"></script>
-
-    <script src="graficador/imagenes/galeria.js"></script>
-    <script src="graficador/imagenes/casita.js"></script>
-    <script src="graficador/imagenes/flecha.js"></script>
-    <script src="graficador/imagenes/carita.js"></script>
-    <script src="graficador/imagenes/corazon.js"></script>
-    <script src="graficador/imagenes/tablero.js"></script>
-    <script src="graficador/imagenes/degradado.js"></script>
-    <script src="graficador/imagenes/ondas.js"></script>
-
-    <script src="graficador/app.js"></script>
 </body>
 </html>

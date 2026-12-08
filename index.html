@@ -13,7 +13,7 @@
         }
 
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background-color: #7092BE; /* color del fondo principal */
             color: #0656c7;
             line-height: 1.6;
@@ -24,7 +24,7 @@
 
         /* PRINCIPAL: aca cambio cosas para hacer la tarjeta mas ancha o angosta */
         .container {
-            width: 100%; 
+            width: 100%;
             max-width: 680px;  /* ancho */
             background: #ffffff; /* Color del fondo secundario */
             padding: 36px 32px;
@@ -80,11 +80,37 @@
         .seccion-header .arrow {
             font-size: 0.75rem;
             color: #64748b;
-            transition: transform 0.25s ease;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .seccion-header.cerrado .arrow {
             transform: rotate(-90deg);
+        }
+
+        /* ANIMACIÓN DE DESPLAZAMIENTO (ACORDEÓN) */
+        .panel-desplegable {
+            display: grid;
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transition:
+                grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.25s ease,
+                margin-bottom 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 1rem;
+        }
+
+        .panel-desplegable > ul,
+        .panel-desplegable > ol {
+            overflow: hidden;
+            min-height: 0;
+            margin-bottom: 0;
+        }
+
+        .panel-desplegable.cerrado {
+            grid-template-rows: 0fr;
+            opacity: 0;
+            margin-bottom: 0.25rem;
+            pointer-events: none;
         }
 
         /* TITULOS FIJADOS: Para secciones que no se ocultan como el titulo de la tabla */
@@ -135,12 +161,12 @@
 
         /* ESTILOS ESPECÍFICOS PARA LA LISTA DE ENTRADAS DINÁMICAS */
         #lista-entradas li {
-            cursor: default; /* El contenedor no es clickeable entero, sino el enlace */
+            cursor: default;
         }
-        
+
         #lista-entradas li:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
         }
 
         #lista-entradas a {
@@ -225,11 +251,6 @@
             color: #0f172a;
         }
 
-        /* ESTADOS DINAMICOS */
-        .oculto {
-            display: none;
-        }
-
         /* Para cambiar el color de resaltado */
         .resaltado {
             background-color: #f0fdf4 !important;
@@ -245,34 +266,41 @@
         }
 
         /* Tarjeta de herramientas */
-.herramienta {
-    display: block;
-    background-color: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 12px;
-    color: #1a5276;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
+        .herramienta {
+            display: block;
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+            color: #1a5276;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
 
-.herramienta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
+        .herramienta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
 
-.herramienta strong {
-    display: block;
-    font-size: 18px;
-}
+        .herramienta strong {
+            display: block;
+            font-size: 18px;
+        }
 
-.herramienta span {
-    display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: #555;
-}
+        .herramienta span {
+            display: block;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .subtitulo {
+            font-size: 1.15rem;
+            color: #0f172a;
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
     </style>
 </head>
 <body>
@@ -282,35 +310,36 @@
         <h1 id="titulo" onclick="cambiarColorTitulo()">Blog Matemático Interactivo</h1>
 
         <!-- SECCION DESPLEGABLE: ENTRADAS DEL BLOG -->
-        <div class="seccion-header" onclick="alternarLista('lista-entradas', this)">
+        <div class="seccion-header" onclick="alternarLista('panel-entradas', this)">
             <span>Entradas del Blog</span>
             <span class="arrow">▼</span>
         </div>
-        <!-- Aquí JavaScript inyectará las entradas desde posts.js -->
-        <ul id="lista-entradas"></ul>
+        <div class="panel-desplegable" id="panel-entradas">
+            <!-- Aquí JavaScript inyectará las entradas desde posts.js -->
+            <ul id="lista-entradas"></ul>
+        </div>
 
         <!-- SECCION DESPLEGABLE 1 -->
-        <div class="seccion-header" onclick="alternarLista('conceptos', this)">
+        <div class="seccion-header" onclick="alternarLista('panel-conceptos', this)">
             <span>Conceptos Básicos</span>
             <span class="arrow">▼</span>
         </div>
+        <div class="panel-desplegable" id="panel-conceptos">
+            <ul id="conceptos">
+                <li onclick="resaltarElemento(this)"><strong>Álgebra:</strong> Manipulación de símbolos y ecuaciones.</li>
+                <li onclick="resaltarElemento(this)"><strong>Geometría:</strong> Estudio de las propiedades de figuras y espacios.</li>
+                <li onclick="resaltarElemento(this)"><strong>Cálculo:</strong> Análisis del cambio y del movimiento.</li>
+                <li onclick="resaltarElemento(this)"><strong>Estadística:</strong> Análisis y tratamiento de datos.</li>
+            </ul>
+        </div>
 
-
-        
-        <!-- Para agregar mas conceptos -->
-        <ul id="conceptos">
-            <li onclick="resaltarElemento(this)"><strong>Álgebra:</strong> Manipulación de símbolos y ecuaciones.</li>
-            <li onclick="resaltarElemento(this)"><strong>Geometría:</strong> Estudio de las propiedades de figuras y espacios.</li>
-            <li onclick="resaltarElemento(this)"><strong>Cálculo:</strong> Análisis del cambio y del movimiento.</li>
-            <li onclick="resaltarElemento(this)"><strong>Estadística:</strong> Análisis y tratamiento de datos.</li>
-        </ul>
-        
         <h2 class="subtitulo">Herramientas</h2>
 
-<a class="herramienta" href="graficador.html">
-    <strong>Graficador de Matrices</strong>
-    <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
-</a>
+        <a class="herramienta" href="graficador.html">
+            <strong>Graficador de Matrices</strong>
+            <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
+        </a>
+
         <!-- SECCION TABLA -->
         <div class="seccion-titulo-fijo">
             <span>Tabla de Fórmulas</span>
@@ -340,16 +369,18 @@
         </table>
 
         <!-- SECCION DESPLEGABLE 2 -->
-        <div class="seccion-header" onclick="alternarLista('pasos', this)">
+        <div class="seccion-header" onclick="alternarLista('panel-pasos', this)">
             <span>Pasos para resolver un problema</span>
             <span class="arrow">▼</span>
         </div>
-        <ol id="pasos">
-            <li onclick="resaltarElemento(this)">1. Comprender el problema planteado.</li>
-            <li onclick="resaltarElemento(this)">2. Trazar un plan o seleccionar la fórmula.</li>
-            <li onclick="resaltarElemento(this)">3. Ejecutar las operaciones requeridas.</li>
-            <li onclick="resaltarElemento(this)">4. Revisar y verificar la solución.</li>
-        </ol>
+        <div class="panel-desplegable" id="panel-pasos">
+            <ol id="pasos">
+                <li onclick="resaltarElemento(this)">1. Comprender el problema planteado.</li>
+                <li onclick="resaltarElemento(this)">2. Trazar un plan o seleccionar la fórmula.</li>
+                <li onclick="resaltarElemento(this)">3. Ejecutar las operaciones requeridas.</li>
+                <li onclick="resaltarElemento(this)">4. Revisar y verificar la solución.</li>
+            </ol>
+        </div>
 
     </main>
 
@@ -374,20 +405,20 @@
             contenedorLista.innerHTML = '<li>No hay entradas publicadas aún.</li>';
         }
 
-        // Cambia el color del titulo 
+        // Cambia el color del titulo
         function cambiarColorTitulo() {
             var titulo = document.getElementById('titulo');
             titulo.classList.toggle('cambio-color');
         }
 
-        // Alterna la visibilidad de una lista con flecha interactiva
+        // Alterna la visibilidad de una sección con animación de desplazamiento
         function alternarLista(id, headerElem) {
-            var lista = document.getElementById(id);
-            lista.classList.toggle('oculto');
+            var panel = document.getElementById(id);
+            panel.classList.toggle('cerrado');
             headerElem.classList.toggle('cerrado');
         }
 
-        // Marca y desmarca un elemento cambiando su fondo 
+        // Marca y desmarca un elemento cambiando su fondo
         function resaltarElemento(elemento) {
             elemento.classList.toggle('resaltado');
         }
